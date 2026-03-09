@@ -1,0 +1,141 @@
+:root {
+    --blue-light: #0f5ce3;
+    --blue-mid: #0b4ed0;
+    --blue-dark: #002297;
+    --black: #050505;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.navbar { padding: 20px 0; background: #000; border-bottom: 1px solid #1a1a1a; position: sticky; top: 0; z-index: 1000; }
+.nav-flex { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: 'Montserrat'; font-size: 1.8rem; color: #fff; text-decoration: none; }
+.logo span { color: var(--blue-light); }
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { color: #fff; text-decoration: none; font-weight: bold; font-size: 0.8rem; text-transform: uppercase; }
+.nav-links a.active { color: var(--blue-light); }
+
+/* Hero */
+.hero-home { padding: 80px 0; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+h1 { font-family: 'Montserrat'; font-size: 4rem; line-height: 1; margin-bottom: 20px; }
+.text-blue { color: var(--blue-light); }
+
+/* Botões */
+.btn-primary { background: var(--blue-mid); color: #fff; padding: 15px 30px; text-decoration: none; font-weight: 900; display: inline-block; }
+.btn-outline { border: 2px solid var(--blue-mid); color: #fff; padding: 13px 30px; text-decoration: none; font-weight: 900; display: inline-block; margin-left: 10px; }
+
+/* Menu Filtros */
+.page-header { padding: 60px 0; text-align: center; background: linear-gradient(to bottom, #001144, var(--black)); }
+.filter-container { margin-top: 30px; }
+.filter-btn { background: transparent; border: 1px solid #333; color: #fff; padding: 10px 20px; cursor: pointer; margin: 5px; font-weight: bold; transition: 0.3s; }
+.filter-btn.active { background: var(--blue-light); border-color: var(--blue-light); }
+
+/* Grid de Cardápio */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 40px 0; }
+.menu-item-card { background: #0f0f0f; border: 1px solid #1a1a1a; border-radius: 12px; overflow: hidden; transition: 0.4s; }
+.menu-item-card:hover { border-color: var(--blue-light); transform: translateY(-5px); }
+.item-img img { width: 100%; height: 200px; object-fit: cover; }
+.item-content { padding: 20px; }
+.price { color: var(--blue-light); font-weight: 900; font-size: 1.3rem; }
+
+/* Efeito de Revelação Global */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay opcional para itens em sequência (ex: cards do cardápio) */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* GRID DE QUADRADINHOS ORGANIZADOS */
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Quadradinhos menores */
+    gap: 20px; 
+    padding: 40px 0; 
+}
+
+.menu-item-card { 
+    background: #0f0f0f; 
+    border: 1px solid #1a1a1a; 
+    border-radius: 8px; /* Cantos levemente arredondados, sem exagero */
+    overflow: visible; /* Importante para o Top 1 não ser cortado */
+    transition: 0.4s;
+    height: 100%;
+}
+
+.item-img { 
+    position: relative; 
+    width: 100%; 
+    height: 200px; /* Altura fixa para manter o padrão quadrado/retangular curto */
+}
+
+.item-img img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; /* Garante que a foto preencha o quadrado sem esticar */
+}
+
+.item-content { 
+    padding: 15px; 
+    text-align: left;
+}
+
+.item-content h3 { font-size: 1.1rem; margin-bottom: 5px; }
+.item-content p { font-size: 0.85rem; color: #888; line-height: 1.3; }
+
+/* O TOP 1 MITAÇÃO - REDUZIDO PARA NÃO FICAR "PELUDO" */
+.top1-spinner {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    z-index: 50;
+    perspective: 1000px;
+}
+
+.badge-gold {
+    width: 55px; /* Diminuí um pouco pra ornar com o card menor */
+    height: 55px;
+    background: radial-gradient(circle, #ffd700 0%, #b8860b 100%);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    color: #000;
+    animation: rotateGold 4s linear infinite;
+    transform-style: preserve-3d;
+}
+
+.badge-gold span { font-size: 0.6rem; font-weight: 900; }
+.badge-gold strong { font-size: 1.4rem; font-weight: 900; }
+
+@keyframes rotateGold {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+}
+
+/* Esconder itens para o filtro */
+.hidden { display: none; }

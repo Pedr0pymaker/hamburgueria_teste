@@ -1,0 +1,87 @@
+/* Layout Principal em Grid */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 80px 0;
+    align-items: center;
+}
+
+.contact-info h1 {
+    font-size: 5rem;
+    line-height: 0.85;
+    margin-bottom: 50px;
+}
+
+/* Cards de Canais */
+.contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.channel-card {
+    display: flex;
+    align-items: center;
+    padding: 25px;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    text-decoration: none;
+    color: white;
+    transition: all 0.4s ease;
+}
+
+.channel-card:hover {
+    border-color: var(--blue-light);
+    transform: translateX(10px);
+    background: #121212;
+}
+
+.channel-card .icon { font-size: 2rem; margin-right: 20px; }
+.channel-card h4 { font-family: 'Montserrat'; font-size: 1.1rem; }
+.channel-card p { color: #666; font-size: 0.9rem; }
+
+/* Estilo iFood */
+.card-ifood:hover { border-color: #ea1d2c; }
+.card-ifood:hover h4 { color: #ea1d2c; }
+
+/* Painel de Status (Aberto/Fechado) */
+.status-panel {
+    background: #050505;
+    border: 1px solid var(--blue-dark);
+    padding: 40px;
+    box-shadow: 0 0 40px rgba(0, 34, 151, 0.1);
+}
+
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.code-font { color: #444; }
+
+.dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* Animação do LED */
+.pulse {
+    animation: pulse-green 1.5s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.7); }
+    100% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+}
+
+@media (max-width: 900px) {
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .contact-info h1 { font-size: 3.5rem; }
+}

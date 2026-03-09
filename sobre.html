@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Essência | JOTA STYLE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para a página Sobre */
+        .story-section { padding: 100px 0; overflow: hidden; }
+        
+        .split-box { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 80px; 
+            align-items: center; 
+            margin-bottom: 120px;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(100%) contrast(110%);
+            transition: 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .image-container:hover img {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.02);
+        }
+
+        .image-container::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--blue-light);
+            z-index: -1;
+            transition: 0.4s;
+        }
+
+        .story-text h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            line-height: 0.9;
+        }
+
+        .story-text p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 20px;
+            max-width: 500px;
+        }
+
+        .highlight-card {
+            background: linear-gradient(145deg, #0a0a0a, #001144);
+            padding: 60px;
+            border-radius: 0;
+            border-left: 8px solid var(--blue-light);
+            margin: 100px 0;
+            text-align: center;
+        }
+
+        .highlight-card h3 { font-size: 2.5rem; margin-bottom: 20px; }
+
+        .team-section { padding-bottom: 100px; }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .member-card {
+            position: relative;
+            background: #111;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .member-card:hover {
+            border-bottom: 2px solid var(--blue-light);
+            background: #161616;
+        }
+
+        .member-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid var(--blue-dark);
+        }
+
+        /* Animação de Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .split-box { grid-template-columns: 1fr; gap: 40px; }
+            .story-text h2 { font-size: 2.5rem; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo">JOTA<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cardapio.html">Cardápio</a></li>
+                <li><a href="sobre.html" class="active">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header blue-bg">
+        <div class="container">
+            <span class="badge" style="background: #fff; color: var(--blue-dark);">MANIFAESTO</span>
+            <h1 style="font-size: 5rem; margin-top: 10px;">MAIS QUE <br><span style="color: #fff">COMIDA.</span></h1>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="story-section">
+            <div class="split-box reveal">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=800" alt="Nossa Cozinha">
+                </div>
+                <div class="story-text">
+                    <h2>A FAÍSCA <br><span class="text-blue">NO CAOS.</span></h2>
+                    <p>A JOTA não nasceu em uma sala de reuniões. Nasceu em 2018, no fundo de uma garagem no centro da cidade, entre o barulho dos skates e o cheiro de asfalto quente.</p>
+                    <p>Nosso fundador, Jota, acreditava que o burger perfeito precisava de três coisas: fogo de verdade, música alta e zero frescura. O que começou como um encontro de amigos virou o epicentro do sabor artesanal.</p>
+                </div>
+            </div>
+
+            <div class="highlight-card reveal">
+                <h3>"NÓS NÃO SEGUIMOS TENDÊNCIAS. <br>NÓS ACENDEMOS O FOGO."</h3>
+                <p>Cada blend é moído diariamente. Cada molho azul é uma assinatura. <br>Cada cliente é parte do nosso bando.</p>
+            </div>
+
+            <div class="split-box reveal" style="direction: rtl;">
+                <div class="image-container">
+                    <img src="https://brasa.com.br/wp-content/uploads/2022/04/capa-hamburguer.jpg" alt="Hambúrguer na brasa">
+                </div>
+                <div class="story-text" style="direction: ltr;">
+                    <h2>O AZUL <br><span class="text-blue">ELÉTRICO.</span></h2>
+                    <p>Por que azul? Porque o azul representa a chama mais quente do fogo. É a cor da inovação, do inesperado e da energia que colocamos em cada chapa.</p>
+                    <p>Nosso pão é fermentado por 24 horas para garantir a leveza que contrasta com a potência da nossa carne angus. É ciência, é arte, é JOTA.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <h2 class="section-title reveal">O BANDO</h2>
+            <div class="team-grid">
+                <div class="member-card reveal">
+                    <img src="https://veja.abril.com.br/wp-content/uploads/2017/07/erick-jacquin-2017-21085.jpg?quality=70&strip=info&w=1280&h=720&crop=1" alt="Chef">
+                    <h4>JOTA</h4>
+                    <span class="text-blue">O Visionário</span>
+                    <p>Mestre da brasa e entusiasta de rock dos anos 90.</p>
+                </div>
+                <div class="member-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://f.i.uol.com.br/fotografia/2023/04/14/16815071456439c34956739_1681507145_3x2_rt.jpg" alt="Chef">
+                    <h4>BEATRIZ</h4>
+                    <span class="text-blue">Head de Molhos</span>
+                    <p>A mente brilhante por trás da nossa maionese secreta.</p>
+                </div>
+                <div class="member-card reveal" style="transition-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=300" alt="Pitmaster">
+                    <h4>CAIO</h4>
+                    <span class="text-blue">Pitmaster</span>
+                    <p>Especialista em defumação e controle de temperatura.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Lógica de Reveal ao Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Chamar uma vez para o que já estiver na tela
+        reveal();
+    </script>
+</body>
+</html>
